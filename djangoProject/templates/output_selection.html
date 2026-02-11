@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block output %}
+
+<div class="output-box" style="margin-top: 24px;">
+  <div style="overflow-x: auto;">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          {% for col_name in column_names %}
+            <th>{{ col_name }}</th>
+          {% endfor %}
+          <th>Select</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for col_val in row.0 %}
+            <td>{{ col_val }}</td>
+          {% endfor %}
+          <td><label><input type="checkbox" name="get@{{ row.1 }}" value="True"></label></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

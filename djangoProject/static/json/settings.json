@@ -1,0 +1,26 @@
+
+{
+  "client" : {
+    "connect_info": "0.0.0.0:32349",
+    "buttons" : "commands.json",
+    "help" : "link"
+  },
+  "certificates" : {
+      "enable"   : false,
+      "pem_file" : "ca-anylog-public-key.crt",
+      "crt_file" : "server-acme-inc-public-key.crt",
+      "key_file" : "server-acme-inc-private-key.key"
+  },
+
+  "monitor" : [
+    ["Monitor Operators", "monitor_operators.json"],
+    ["Monitor Alerts", "monitor_alerts.json"]
+  ],
+
+  "nodes" : [
+    ["local Node (10.0.0.78:7849)", "10.0.0.78:7849"],
+    ["Demo Node (104.197.100.222:32349)", "104.197.100.222:32349"]
+  ]
+
+
+}

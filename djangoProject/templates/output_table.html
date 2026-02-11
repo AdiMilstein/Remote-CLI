@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block output %}
+
+<div class="output-box">
+  <h3>AL &gt; {{ command }}</h3>
+
+  {% if table_title %}
+    <p style="font-weight: 600; margin: 0 0 12px; color: var(--text-primary);">{{ table_title }}</p>
+  {% endif %}
+
+  <div style="overflow-x: auto;">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          {% for col_name in header %}
+            <th>{{ col_name }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          {% for col_val in row %}
+            <td>{{ col_val }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

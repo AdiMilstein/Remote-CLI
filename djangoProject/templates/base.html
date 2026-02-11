@@ -1,0 +1,182 @@
+{% extends "_layout.html" %}
+
+{% block page_id %}client{% endblock %}
+
+{% block hidden_fields %}
+  <input type="hidden" id="Form" name="Form" value="Client">
+  <input type="hidden" id="m_connect_info" name="m_connect_info" value="{{m_connect_info}}">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Client</h1>
+  <p class="page-subtitle">Execute commands on AnyLog network nodes</p>
+</div>
+
+<!-- Connection Card -->
+<div class="card">
+  <div class="card-header">Connection</div>
+  <div class="form-row">
+    <label class="form-label" for="rest_call">Method</label>
+    <select id="rest_call" name="rest_call">
+      {% if rest_call %}
+        <option selected value="get">GET</option>
+        <option value="post">POST</option>
+      {% else %}
+        <option value="get">GET</option>
+        <option selected value="post">POST</option>
+      {% endif %}
+    </select>
+
+    <label class="form-label" for="connect_info">Connect info</label>
+    {% if connect_info %}
+      <input type="text" id="connect_info" name="connect_info" value="{{connect_info}}" style="width:180px;">
+    {% else %}
+      <input type="text" id="connect_info" name="connect_info" style="width:180px;">
+    {% endif %}
+
+    <label class="form-label" for="auth_usr">Auth user</label>
+    <input type="text" id="auth_usr" name="auth_usr" style="width:120px;">
+
+    <label class="form-label" for="auth_pass">Auth password</label>
+    <input type="password" id="auth_pass" name="auth_pass" style="width:120px;">
+  </div>
+</div>
+
+<!-- Command Bar -->
+<div class="command-bar" style="margin-bottom: 20px;">
+  <label class="form-label" style="flex-shrink:0;">Command</label>
+  {% if command %}
+    <input type="text" id="command" name="command" value="{{command}}" onkeypress="disableEnter()">
+  {% else %}
+    <input type="text" id="command" name="command" onkeypress="disableEnter()">
+  {% endif %}
+  <input type="submit" name="Send" id="Send" value="Send" onclick="spin1();" class="btn btn-primary btn-send">
+</div>
+
+<!-- Advanced Options (collapsible) -->
+<div class="card" x-data="{ open: false }">
+  <button type="button" class="collapse-trigger" @click="open = !open" :aria-expanded="open.toString()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+    Advanced Options
+  </button>
+
+  <div x-show="open" x-collapse>
+    <div class="form-row" style="margin-top: 12px;">
+      <label class="form-label" for="cmd_type">Options</label>
+      <select id="cmd_type" name="cmd_type" onchange="this.form.submit();">
+        {% for entry in commands_groups %}
+          {% if entry == cmd_type %}
+            <option selected value="{{ entry }}">{{ entry }}</option>
+          {% else %}
+            <option value="{{ entry }}">{{ entry }}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+
+      <label class="form-label" for="subset">Subset</label>
+      {% if subset %}
+        <input type="checkbox" id="subset" name="subset" checked>
+      {% else %}
+        <input type="checkbox" id="subset" name="subset">
+      {% endif %}
+
+      <label class="form-label" for="timeout">Timeout</label>
+      {% if timeout %}
+        <input type="text" id="timeout" name="timeout" value="{{timeout}}" style="width:48px;">
+      {% else %}
+        <input type="text" id="timeout" name="timeout" style="width:48px;">
+      {% endif %}
+
+      <label class="form-label" for="help">Help</label>
+      {% if help %}
+        <input type="checkbox" id="help" name="help" checked>
+      {% else %}
+        <input type="checkbox" id="help" name="help">
+      {% endif %}
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="dbms">DBMS</label>
+      {% if dbms %}
+        <input type="text" id="dbms" name="dbms" value="{{dbms}}" style="width:140px;">
+      {% else %}
+        <input type="text" id="dbms" name="dbms" style="width:140px;">
+      {% endif %}
+
+      <label class="form-label" for="table">Table</label>
+      {% if table %}
+        <input type="text" id="table" name="table" value="{{table}}" style="width:140px;">
+      {% else %}
+        <input type="text" id="table" name="table" style="width:140px;">
+      {% endif %}
+
+      <label class="form-label" for="timezone">Timezone</label>
+      {% if timezone %}
+        <input type="text" id="timezone" name="timezone" value="{{timezone}}" style="width:60px;">
+      {% else %}
+        <input type="text" id="timezone" name="timezone" style="width:60px;">
+      {% endif %}
+
+      <label class="form-label" for="out_format">Format</label>
+      <select id="out_format" name="out_format">
+        {% if out_format %}
+          <option selected value="table">TABLE</option>
+          <option value="json">JSON</option>
+        {% else %}
+          <option value="table">TABLE</option>
+          <option selected value="json">JSON</option>
+        {% endif %}
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label class="form-label" for="network">Network</label>
+      {% if network %}
+        <input type="checkbox" id="network" name="network" checked>
+      {% else %}
+        <input type="checkbox" id="network" name="network">
+      {% endif %}
+
+      <label class="form-label" for="destination">Nodes</label>
+      {% if destination %}
+        <input type="text" id="destination" name="destination" value="{{destination}}" style="flex:1; min-width:200px;">
+      {% else %}
+        <input type="text" id="destination" name="destination" style="flex:1; min-width:200px;">
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Command Buttons -->
+{% if commands_list %}
+<div class="card">
+  <div class="card-header">Commands{% if cmd_type and cmd_type != "All" %} &mdash; {{ cmd_type }}{% endif %}</div>
+  <div class="pill-group">
+    {% for entry in commands_list %}
+      {% if cmd_type == "All" %}
+        <input type="submit" name="button" value="({{entry.group}}) {{entry.button}}" class="pill-btn">
+      {% elif cmd_type == entry.group %}
+        <input type="submit" name="button" value="{{entry.button}}" class="pill-btn">
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- Node Reply / Help URL -->
+{% if node_reply %}
+  <div class="card" style="border-left: 3px solid var(--accent);">
+    <p style="margin:0; color: var(--text-secondary); font-size: 13px;">{{ node_reply }}</p>
+  </div>
+{% elif help_url %}
+  <div class="card" style="border-left: 3px solid var(--accent);">
+    <span style="font-size: 13px; color: var(--text-secondary);">Help Link: </span>
+    <a href="{{help_url}}">{{help_url}}</a>
+  </div>
+{% endif %}
+
+<!-- Output block (extended by output_*.html) -->
+{% block output %}{% endblock %}
+
+{% endblock content %}

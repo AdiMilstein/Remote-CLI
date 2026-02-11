@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+db.sqlite3
+*.key
+*.crt
+*.pem
+djangoProject/static/pem/
+djangoProject/static/blobs/
+.env
+*.log

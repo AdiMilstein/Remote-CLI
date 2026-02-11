@@ -1,0 +1,98 @@
+
+{
+  "commands" : [
+
+      {"button": "Help",       "command": "help", "type": "GET", "group" : "Help", "help_url" : "blob/master/getting%20started.md#the-help-command" },
+      {"button": "Help Index",      "command": "help index", "type": "GET", "group" : "Help", "help_url" : "blob/master/getting%20started.md#the-help-command" },
+      {"button": "Help Index Group", "command": "help index monitor", "type": "GET", "group" : "Help", "help_url" : "blob/master/getting%20started.md#the-help-command" },
+      {"button": "Help Get Group", "command": "help get", "type": "GET", "group" : "Help", "help_url" : "blob/master/getting%20started.md#the-help-command" },
+      {"button": "Help Test Group", "command": "help test", "type": "GET", "group" : "Help", "help_url" : "blob/master/getting%20started.md#the-help-command" },
+      {"button": "Help BLockchain Group", "command": "help blockchain", "type": "GET", "group" : "Help", "help_url" : "blob/master/getting%20started.md#the-help-command" },
+      {"button": "Help Cmd", "command": "help get cpu usage", "type": "GET", "group" : "Help", "help_url" : "blob/master/getting%20started.md#the-help-command" },
+
+      {"button": "Node Status",       "command": "get status", "type": "GET", "group" : "Status", "help_url" : "blob/master/monitoring%20nodes.md#the-get-status-command" },
+      {"button": "Get Processes",     "command": "get processes", "type": "GET", "group" : "Status", "help_url" : "blob/master/monitoring%20nodes.md#the-get-processes-command" },
+      {"button": "Get Dictionary",    "command": "get dictionary", "type": "GET", "group" : "Status", "help_url" : "blob/master/monitoring%20nodes.md#the-get-dictionary-command" },
+      {"button": "Get Timezone",      "command": "get timezone info", "type": "GET", "group" : "Status", "help_url" : "blob/master/anylog%20commands.md#get-command" },
+      {"button": "Test Network",      "command": "test network", "type": "GET", "group" : "Status", "help_url" : "blob/master/anylog%20commands.md#get-command" },
+
+      {"button": "Event Log",         "command": "get event log where format=json", "type": "GET", "group" : "Logs", "help_url" : "blob/master/logging%20events.md#the-event-log" },
+      {"button": "Error Log",         "command": "get error log where format=json", "type": "GET", "group" : "Logs", "help_url" : "blob/master/logging%20events.md#the-error-log" },
+      {"button": "Streaming Log",     "command": "get streaming log where format=json", "type": "GET", "group" : "Logs", "help_url" : "blob/master/logging%20events.md#the-streaming-log" },
+      {"button": "Query Log",         "command": "get query log where format=json", "type": "GET", "group" : "Logs", "help_url" : "blob/master/logging%20events.md#the-query-log" },
+      {"button": "Reset Error Log", "command": "reset error log", "type": "POST", "group": "Logs", "help_url" : "blob/master/logging%20events.md#reset-the-log-data" },
+
+      { "button": "Data Nodes",
+        "command": "blockchain get operator bring.table [*][name] [*][country] [*][city] [*][ip] [*][port]",
+        "type": "GET",
+        "group": "Southbound",
+        "help_url" : "blob/master/monitoring%20nodes.md#monitoring-data-commands"
+      },
+      {
+        "button": "Target Operators",
+        "command": "blockchain get operator bring.ip_port",
+        "type": "GET",
+        "group": "Southbound",
+        "help_url" : "blob/master/blockchain%20commands.md#query-policies"
+      },
+
+      {"button": "Get REST calls",    "command": "get rest calls", "type": "GET", "group" : "Southbound", "help_url" : "blob/master/monitoring%20calls.md#get-rest-calls"},
+      {"button": "Get Streaming",     "command": "get streaming", "type": "GET", "group" : "Southbound", "help_url" : "blob/master/monitoring%20calls.md#get-streaming"},
+      {"button": "Get MSG Clients",   "command": "get msg clients", "type": "GET", "group" : "Southbound", "help_url" : "blob/master/monitoring%20calls.md#get-msg-clients"},
+      {"button": "Get Operator",      "command": "get operator", "type": "GET", "group" : "Southbound", "help_url" : "blob/master/monitoring%20calls.md#get-operator"},
+      {"button": "REST Server Info",  "command": "get rest server info", "type": "GET", "group" : "Southbound", "help_url" : "blob/master/monitoring%20calls.md#rest-server-configuration"},
+
+      {"button": "Virtual Tables",            "command": "get virtual tables", "type": "GET", "group" : "Northbound", "help_url" : "blob/master/profiling%20and%20monitoring%20queries.md#command-options-for-profiling-and-monitoring-queries"},
+      {"button": "Get Last Query Status",     "command": "query status", "type": "GET", "group" : "Northbound", "help_url" : "blob/master/profiling%20and%20monitoring%20queries.md#command-options-for-profiling-and-monitoring-queries"},
+      {"button": "Get Rows Count",            "command": "get rows count", "type": "GET", "group" : "Northbound", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-data-commands"},
+      {"button": "Get Rows Count by Table",   "command": "get rows count where group=table", "type": "GET", "group" : "Northbound", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-data-commands"},
+
+       { "button": "All Nodes",
+        "command": "blockchain get (operator, query, master) bring.table [*][name] [*][country] [*][city] [*][ip] [*][port]",
+        "type": "GET",
+        "group": "Monitor",
+        "help_url" : "blob/master/blockchain%20commands.md#query-policies"
+      },
+      {
+        "button": "Target Nodes",
+        "command": "blockchain get (operator, query, master) bring.ip_port",
+        "type": "GET",
+        "group": "Monitor",
+        "help_url" : "blob/master/blockchain%20commands.md#query-policies"
+      },
+
+      {"button": "Timezone Info", "command": "get timezone info", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-state-commands"},
+      {"button": "Date Time", "command": "get datetime pt now()", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/queries.md#get-datetime-command"},
+      {"button": "Platform Info", "command": "get platform info", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-state-commands"},
+      {"button": "Memory Info", "command": "get memory info", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-state-commands"},
+      {"button": "CPU Info", "command": "get cpu info", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-state-commands"},
+      {"button": "Swap Mem", "command": "get node info swap_memory", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-state-commands"},
+      {"button": "CPU usage", "command": "get cpu usage", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-state-commands"},
+      {"button": "Disk Usage", "command": "get disk usage .", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-state-commands"},
+      {"button": "Disk Stat", "command": "get node info net_io_counters", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-state-commands"},
+      {"button": "Network Stat", "command": "get node info net_io_counters", "type": "GET", "group" : "Monitor", "help_url" : "blob/master/monitoring%20nodes.md#monitoring-state-commands"},
+
+
+      {
+        "button": "Stat per Node",
+        "command": "sql [DBMS] format=table and extend=(+node_name) \"select min(timestamp), max(timestamp), count(*) from rand_data;\"",
+        "type": "GET",
+        "group": "Query",
+        "help_url" : "blob/master/queries.md#query-nodes-in-the-network"
+      },
+      {
+        "button": "Unified last 10 minutes",
+        "command": "sql [DBMS] format=table \"select * from rand_data where timestamp >= NOW() - 10 minutes ORDER BY timestamp DESC\"",
+        "type": "GET",
+        "group": "Query",
+        "help_url" : "blob/master/queries.md#query-nodes-in-the-network"
+      },
+      {
+        "button": "Unified - QR",
+        "command": "sql [DBMS] format=table and extend=(+node_name) \"select timestamp, value from rand_data where timestamp >= NOW() - 10 minutes ORDER BY timestamp\"",
+        "type": "GET",
+        "group": "Query",
+        "help_url" : "blob/master/queries.md#query-nodes-in-the-network"
+      }
+  ]
+}
